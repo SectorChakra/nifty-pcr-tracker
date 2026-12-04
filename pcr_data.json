@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T03:40:40.123082+00:00",
+  "generatedAt": "2026-12-04T03:45:44.072848+00:00",
   "nifty": {
     "spot": 25648.5,
     "monthly": {
@@ -354,8 +354,8 @@
     "spot": 83367.37,
     "monthly": {
       "expiry": "2026-12-31",
-      "pcr": 0.833,
-      "bandStrikes": 7,
+      "pcr": 0.909,
+      "bandStrikes": 6,
       "bandWanted": 11,
       "violation": false,
       "equilibriumStrike": null,
@@ -377,7 +377,7 @@
           "callOI": 0.0,
           "putOI": 0.1,
           "callLTP": 2610.45,
-          "putLTP": 566.6,
+          "putLTP": 595.05,
           "callDayChg": 0.0,
           "putDayChg": 0.0,
           "callHourChg": null,
@@ -388,9 +388,9 @@
           "callOI": 0.1,
           "putOI": 0.1,
           "callLTP": 1881.2,
-          "putLTP": 874.3,
+          "putLTP": 965.15,
           "callDayChg": 0.0,
-          "putDayChg": -0.0,
+          "putDayChg": 0.0,
           "callHourChg": null,
           "putHourChg": null
         },
@@ -420,19 +420,8 @@
           "strike": 86000,
           "callOI": 0.2,
           "putOI": 0.0,
-          "callLTP": 533.0,
+          "callLTP": 500.0,
           "putLTP": 2470.85,
-          "callDayChg": 0.0,
-          "putDayChg": 0.0,
-          "callHourChg": null,
-          "putHourChg": null
-        },
-        {
-          "strike": 87000,
-          "callOI": 0.1,
-          "putOI": 0.0,
-          "callLTP": 320.55,
-          "putLTP": 3348.0,
           "callDayChg": 0.0,
           "putDayChg": 0.0,
           "callHourChg": null,
