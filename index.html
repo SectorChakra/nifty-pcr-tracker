@@ -167,7 +167,7 @@
 <body>
 
 <header>
-  <h1>NIFTY &amp; BANK NIFTY &middot; PCR TRACKER</h1>
+  <h1>CRUDE, NIFTY &amp; BANK NIFTY &middot; PCR TRACKER</h1>
   <nav class="xnav">
     <a href="../nifty-heatmap-web/sectors.html" class="away">F&amp;O Sectors</a>
     <a href="../nifty-heatmap-web/rrg.html" class="away">RRG<span style="display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.06em;line-height:14px;vertical-align:1px;color:#e8b84a;border:1px solid rgba(232,184,74,0.55);text-transform:uppercase">Beta</span></a>
@@ -180,6 +180,17 @@
   </nav>
   <div id="updated">Loading...</div>
 </header>
+
+<h2 class="symbol-title">Crude Oil <span id="crude-spot" style="color:var(--text-dim); font-weight:400;"></span></h2>
+<div class="panels" id="panels-crude">
+  <div class="panel" id="panel-crude-near"></div>
+  <div class="panel" id="panel-crude-next"></div>
+</div>
+<div class="legend" id="crude-note" style="font-size:11px;color:var(--text-dim);margin-top:6px">
+  MCX CRUDEOIL options &middot; OI in <b>lots</b> (1 lot = 100 bbl), not lakh &middot; band &plusmn;500 around the
+  option's own future in 100-pt steps (~&plusmn;6.5%) &middot; read from Kite every 15 min, 09:00&ndash;23:30 IST on weekdays
+  &middot; Day &Delta; = against the previous session's closing OI.
+</div>
 
 <h2 class="symbol-title">Nifty <span id="nifty-spot" style="color:var(--text-dim); font-weight:400;"></span></h2>
 <div class="panels" id="panels-nifty">
@@ -255,6 +266,7 @@ function renderPanel(elId, label, tf) {
     html += '<div class="banner crossing"><b>0.41&rarr;0.80 CROSSING</b> today.</div>';
   }
 
+  const dp = tf.unit === 'lots' ? 0 : 1;
   const maxOI = Math.max(...tf.strikes.map(s => Math.max(s.callOI, s.putOI)), 1);
   const hourAt = tf.hourBaselineAt
     ? new Date(tf.hourBaselineAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false })
@@ -277,11 +289,11 @@ function renderPanel(elId, label, tf) {
     const isOpen = expandedRows.has(rowId);
     html += '<tr class="strike-row" onclick="toggleDetail(\'' + rowId + '\')">'
       + chgCell(s.callHourChg) + chgCell(s.callDayChg)
-      + '<td>' + s.callOI.toFixed(1) + '</td>'
+      + '<td>' + s.callOI.toFixed(dp) + '</td>'
       + '<td class="oi-bar-cell" style="width:44px"><div class="oi-bar call-bar" style="width:' + callPct + '%"></div></td>'
       + '<td class="strike">' + s.strike + '</td>'
       + '<td class="oi-bar-cell" style="width:44px"><div class="oi-bar put-bar" style="width:' + putPct + '%"></div></td>'
-      + '<td>' + s.putOI.toFixed(1) + '</td>'
+      + '<td>' + s.putOI.toFixed(dp) + '</td>'
       + chgCell(s.putDayChg) + chgCell(s.putHourChg)
       + '</tr>';
     if (hasLTP) {
@@ -314,7 +326,7 @@ function sumOf(strikes, key) {
 function changeSummary(tf, hourAt) {
   const dc = sumOf(tf.strikes, 'callDayChg'), dp = sumOf(tf.strikes, 'putDayChg');
   const hc = sumOf(tf.strikes, 'callHourChg'), hp = sumOf(tf.strikes, 'putHourChg');
-  let out = '<div class="chg-summary">OI change across these strikes (lakh) &mdash; '
+  let out = '<div class="chg-summary">OI change across these strikes (' + (tf.unit || 'lakh') + ') &mdash; '
     + 'Today: Calls <b>' + fmtChg(dc) + '</b> &middot; Puts <b>' + fmtChg(dp) + '</b>';
   out += hourAt
     ? '<br>Last hour (since ' + hourAt + ' IST): Calls <b>' + fmtChg(hc) + '</b> &middot; Puts <b>' + fmtChg(hp) + '</b>'
@@ -417,9 +429,41 @@ async function refreshHistory() {
   }
 }
 
+// Crude comes from a separate file written by a Kite job on the VPS
+// (Sensibull has no MCX chains). Stale = no new numbers for 40 min while MCX
+// is open (09:00-23:30 IST, weekdays).
+async function refreshCrude() {
+  const spot = document.getElementById('crude-spot');
+  try {
+    const resp = await fetch('crude_pcr.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!resp.ok) throw new Error(resp.status);
+    const d = await resp.json();
+    for (const k of ['near', 'next']) { if (d[k]) d[k].unit = d.unit || 'lots'; }
+    const mon = e => e ? new Date(e + 'T00:00:00').toLocaleString('en-IN', { month: 'short' }) : '';
+    renderPanel('panel-crude-near', 'Crude ' + mon(d.near && d.near.expiry) + ' PCR', d.near);
+    renderPanel('panel-crude-next', 'Crude ' + mon(d.next && d.next.expiry) + ' PCR', d.next);
+    const at = new Date(d.generatedAt);
+    const ist = new Date(Date.now() + 5.5 * 3600e3);
+    const hm = ist.getUTCHours() * 60 + ist.getUTCMinutes(), dow = ist.getUTCDay();
+    const open = dow >= 1 && dow <= 5 && hm >= 9 * 60 && hm <= 23 * 60 + 30;
+    const stale = open && Date.now() - at.getTime() > 40 * 60 * 1000;
+    spot.innerHTML = (d.near ? 'Fut ' + d.near.future + ': ' + d.near.futurePrice.toFixed(0) + ' &middot; ' : '')
+      + '<span class="' + (stale ? 'stale' : '') + '">updated '
+      + at.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      + ' IST</span>';
+  } catch (e) {
+    spot.textContent = '';
+    for (const id of ['panel-crude-near', 'panel-crude-next']) {
+      document.getElementById(id).innerHTML = '<h3>Crude PCR</h3><div class="legend">No crude data yet &mdash; the first reading arrives with the next MCX session.</div>';
+    }
+  }
+}
+
 refresh();
+refreshCrude();
 refreshHistory();
 setInterval(refresh, 30000);
+setInterval(refreshCrude, 60000);
 setInterval(refreshHistory, 5 * 60000);
 </script>
 
