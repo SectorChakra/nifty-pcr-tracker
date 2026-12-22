@@ -256,7 +256,12 @@ function renderPanel(elId, label, tf) {
 
   let html = '<h3>' + label + '</h3>';
   html += '<div class="expiry">Expiry: ' + tf.expiry + '</div>';
-  html += '<div class="pcr-value ' + bandClass(tf.pcr) + '">' + tf.pcr.toFixed(3) + '</div>';
+  if (tf.thin) {
+    html += '<div class="pcr-value">--</div><div class="expiry">Too few open contracts for a meaningful PCR ('
+          + tf.totalOI.toFixed(0) + ' ' + (tf.unit || 'lakh') + ' across these strikes).</div>';
+  } else {
+    html += '<div class="pcr-value ' + bandClass(tf.pcr) + '">' + tf.pcr.toFixed(3) + '</div>';
+  }
 
   if (tf.violation) {
     html += '<div class="banner violation"><b>EXTREME PCR</b> (below 0.7 or above 2.0) &mdash; equilibrium strike '
