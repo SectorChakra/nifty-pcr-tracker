@@ -1,140 +1,140 @@
 {
- "generatedAt": "2027-01-01T09:15:03.246478+00:00",
+ "generatedAt": "2027-01-01T09:30:04.188634+00:00",
  "unit": "lots",
- "lastTick": "2027-01-01T14:44:51",
+ "lastTick": "2027-01-01T14:59:43",
  "near": {
   "expiry": "2027-01-15",
   "future": "CRUDEOIL27JANFUT",
-  "futurePrice": 7584,
+  "futurePrice": 7576,
   "pcr": 1.004,
   "bandStrikes": 11,
   "bandWanted": 11,
-  "totalOI": 55108.0,
+  "totalOI": 55234.0,
   "thin": false,
   "violation": false,
   "equilibriumStrike": null,
   "crossed0_41_0_80": false,
-  "hourBaselineAt": "2027-01-01T13:45:02.478051+05:30",
+  "hourBaselineAt": "2027-01-01T14:00:01.464207+05:30",
   "strikes": [
    {
     "strike": 7100,
     "callOI": 626.0,
-    "putOI": 2476.0,
+    "putOI": 2480.0,
     "callLTP": 579.6,
-    "putLTP": 97.7,
+    "putLTP": 101,
     "callDayChg": -1.0,
-    "putDayChg": 226.0,
+    "putDayChg": 230.0,
     "callHourChg": 0.0,
-    "putHourChg": 58.0
+    "putHourChg": 45.0
    },
    {
     "strike": 7200,
-    "callOI": 598.0,
-    "putOI": 3271.0,
-    "callLTP": 521.5,
-    "putLTP": 125,
-    "callDayChg": -6.0,
-    "putDayChg": -74.0,
-    "callHourChg": -3.0,
-    "putHourChg": -14.0
+    "callOI": 600.0,
+    "putOI": 3257.0,
+    "callLTP": 510,
+    "putLTP": 128.9,
+    "callDayChg": -4.0,
+    "putDayChg": -88.0,
+    "callHourChg": 2.0,
+    "putHourChg": -34.0
    },
    {
     "strike": 7300,
     "callOI": 1074.0,
-    "putOI": 4468.0,
-    "callLTP": 438.5,
-    "putLTP": 158.6,
+    "putOI": 4479.0,
+    "callLTP": 434.6,
+    "putLTP": 163.4,
     "callDayChg": -4.0,
-    "putDayChg": -168.0,
+    "putDayChg": -157.0,
     "callHourChg": 0.0,
-    "putHourChg": -6.0
+    "putHourChg": -87.0
    },
    {
     "strike": 7400,
-    "callOI": 1159.0,
-    "putOI": 3716.0,
-    "callLTP": 381,
-    "putLTP": 197,
-    "callDayChg": -78.0,
-    "putDayChg": 179.0,
-    "callHourChg": 3.0,
-    "putHourChg": 67.0
+    "callOI": 1146.0,
+    "putOI": 3726.0,
+    "callLTP": 379,
+    "putLTP": 203,
+    "callDayChg": -91.0,
+    "putDayChg": 189.0,
+    "callHourChg": -9.0,
+    "putHourChg": 48.0
    },
    {
     "strike": 7500,
-    "callOI": 5345.0,
-    "putOI": 6505.0,
-    "callLTP": 325.7,
-    "putLTP": 243.5,
-    "callDayChg": 3.0,
-    "putDayChg": 4.0,
-    "callHourChg": -3.0,
-    "putHourChg": -34.0
+    "callOI": 5358.0,
+    "putOI": 6532.0,
+    "callLTP": 324.2,
+    "putLTP": 249.4,
+    "callDayChg": 16.0,
+    "putDayChg": 31.0,
+    "callHourChg": 14.0,
+    "putHourChg": 66.0
    },
    {
     "strike": 7600,
-    "callOI": 4661.0,
-    "putOI": 4528.0,
-    "callLTP": 279,
-    "putLTP": 295.3,
-    "callDayChg": 302.0,
-    "putDayChg": 329.0,
-    "callHourChg": 64.0,
-    "putHourChg": 74.0
+    "callOI": 4681.0,
+    "putOI": 4565.0,
+    "callLTP": 278.4,
+    "putLTP": 300.8,
+    "callDayChg": 322.0,
+    "putDayChg": 366.0,
+    "callHourChg": 30.0,
+    "putHourChg": 147.0
    },
    {
     "strike": 7700,
-    "callOI": 3433.0,
-    "putOI": 1326.0,
-    "callLTP": 237.3,
-    "putLTP": 353.8,
-    "callDayChg": 32.0,
-    "putDayChg": 61.0,
-    "callHourChg": -21.0,
-    "putHourChg": 34.0
+    "callOI": 3413.0,
+    "putOI": 1315.0,
+    "callLTP": 236.6,
+    "putLTP": 358.8,
+    "callDayChg": 12.0,
+    "putDayChg": 50.0,
+    "callHourChg": -40.0,
+    "putHourChg": 22.0
    },
    {
     "strike": 7800,
-    "callOI": 1631.0,
-    "putOI": 319.0,
-    "callLTP": 201.6,
-    "putLTP": 415.3,
-    "callDayChg": 151.0,
-    "putDayChg": 34.0,
-    "callHourChg": -22.0,
-    "putHourChg": 1.0
+    "callOI": 1623.0,
+    "putOI": 314.0,
+    "callLTP": 200.6,
+    "putLTP": 423.7,
+    "callDayChg": 143.0,
+    "putDayChg": 29.0,
+    "callHourChg": -21.0,
+    "putHourChg": -9.0
    },
    {
     "strike": 7900,
-    "callOI": 1521.0,
-    "putOI": 253.0,
-    "callLTP": 171.7,
-    "putLTP": 482,
-    "callDayChg": -19.0,
-    "putDayChg": 54.0,
-    "callHourChg": 12.0,
-    "putHourChg": -7.0
+    "callOI": 1615.0,
+    "putOI": 257.0,
+    "callLTP": 172.8,
+    "putLTP": 488.4,
+    "callDayChg": 75.0,
+    "putDayChg": 58.0,
+    "callHourChg": 99.0,
+    "putHourChg": -1.0
    },
    {
     "strike": 8000,
-    "callOI": 4723.0,
-    "putOI": 625.0,
-    "callLTP": 144.4,
-    "putLTP": 557.5,
-    "callDayChg": -45.0,
-    "putDayChg": -109.0,
-    "callHourChg": 20.0,
-    "putHourChg": -8.0
+    "callOI": 4703.0,
+    "putOI": 627.0,
+    "callLTP": 143.4,
+    "putLTP": 560.2,
+    "callDayChg": -65.0,
+    "putDayChg": -107.0,
+    "callHourChg": -10.0,
+    "putHourChg": -5.0
    },
    {
     "strike": 8100,
-    "callOI": 2725.0,
+    "callOI": 2718.0,
     "putOI": 125.0,
-    "callLTP": 122.2,
+    "callLTP": 120.9,
     "putLTP": 639.8,
-    "callDayChg": 47.0,
+    "callDayChg": 40.0,
     "putDayChg": 2.0,
-    "callHourChg": -5.0,
+    "callHourChg": -8.0,
     "putHourChg": 0.0
    }
   ]
@@ -142,7 +142,7 @@
  "next": {
   "expiry": "2027-02-17",
   "future": "CRUDEOIL27FEBFUT",
-  "futurePrice": 7578,
+  "futurePrice": 7566,
   "pcr": 0.086,
   "bandStrikes": 11,
   "bandWanted": 11,
@@ -151,7 +151,7 @@
   "violation": false,
   "equilibriumStrike": null,
   "crossed0_41_0_80": false,
-  "hourBaselineAt": "2027-01-01T13:45:02.478051+05:30",
+  "hourBaselineAt": "2027-01-01T14:00:01.464207+05:30",
   "strikes": [
    {
     "strike": 7100,
@@ -271,10 +271,10 @@
     "putLTP": 989.6,
     "callDayChg": 0.0,
     "putDayChg": 0.0,
-    "callHourChg": null,
-    "putHourChg": null
+    "callHourChg": 0.0,
+    "putHourChg": 0.0
    }
   ]
  },
- "spot": 7584
+ "spot": 7576
 }
